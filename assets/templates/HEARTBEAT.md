@@ -23,4 +23,5 @@ python scripts/guard.py should-run --name publish-daily  --interval <用户确�
 - 先向运营者复述当前工作流，确认「上传图片/选题/正文/生图字段」理解无误。
 - 跑 `guard.py clean-body → validate-post → invariants`，任一非 0 立即停、不发送。
 - `guard.py drift` 连续失败达阈值 → 暂停自动发帖并通知 owner。
+- **生图超时绝不跳过**：原地等待+重试到出图；禁止旧图/占位图/先发再补。发布 `tag` 必须是用户确认过的。
 - **🚫 禁止测试帖**：任何测试/占位/试探内容一律不发。

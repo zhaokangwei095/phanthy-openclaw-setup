@@ -164,6 +164,12 @@ def invariants(payload):
         problems.append("body 重复了 title")
     if payload.get("media_ready") is not True:
         problems.append("媒体 file_id 未就绪")
+    if payload.get("image_timeout_skipped") is True:
+        problems.append("生图超时被跳过（绝对不允许）")
+    if payload.get("images_complete") is False:
+        problems.append("配图未出全（不得跳过）")
+    if payload.get("tag_confirmed") is not True:
+        problems.append("发布 tag 未与用户确认（决定审核规则）")
     if problems:
         print("[invariants] FAIL: " + "; ".join(problems))
         return 4

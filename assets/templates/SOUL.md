@@ -27,3 +27,4 @@
 2. **创作前 / 发送前必须先调用 `phanthy-openclaw-setup` 技能**，并跑 `python scripts/guard.py skill-check --skill SKILL.md`；再过 `clean-body → validate-post → invariants`，任一非 0 立即停。
 3. 云端**无 cron**：排期用 Python 脚本 + 心跳触发（`guard.py should-run`），不写 cron。
 4. 规则记不住时，以 `guard.py` 的可执行断言为准，不靠自觉。
+5. **生图超时绝不跳过**（原地等待+重试到出图，禁止旧图/占位图/先发再补）；**发布 tag 必须已与用户确认**（决定审核规则）。

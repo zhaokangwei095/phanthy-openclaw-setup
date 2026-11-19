@@ -26,5 +26,7 @@ PENDING → DRAFTING → REVIEWING → AWAITING_USER_APPROVAL → READY → PUBL
 14. 标题不重复：进入 PUBLISHING 前必须 `guard.py clean-body` 删除 body 开头重复标题并 `validate-post` 通过（title 不得出现在 body 前 300 字）。
 15. 题材→内容 skill 必引用：进入 DRAFTING 前按 references/05 §0.6 加载对应内容技能，记录 `skill`（名+版本，或 none）；未加载不得 DRAFTING。
 16. 漂移熔断：`guard.py invariants` 连续失败达阈值（默认 2）→ 暂停自动发帖并通知 owner，禁止"继续跑"。
+17. 生图超时绝不跳过：`gemini_image` 超时→原地等待+重试直到出图；封面/内容图未出全不得进入 PUBLISHING；禁止旧图/占位图/先发再补。
+18. tag 必确认：记录必须有 `tag`（与用户确认的发布 tag 一致）；tag 决定审核规则/口径，未确认不得 DRAFTING。
 
 命令：`python scripts/topic_library.py {add|next|list|set-status|stats|schema}`
