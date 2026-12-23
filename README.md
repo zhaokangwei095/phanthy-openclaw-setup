@@ -20,6 +20,24 @@
 11. 怎么用**运行期护栏 `scripts/guard.py`（fail-closed）防跑偏**：发送前 `skill-check / clean-body / validate-post / invariants` 全过才发，连续失败 `drift` 熔断暂停；标题不再重复进 body
 12. **生图超时绝不跳过**：`gemini_image` 超时 = 原地等待 + 重试直到出图；禁止旧图/占位图/先发再补（发送前 `guard.py invariants` 断言 `image_timeout_skipped`/`images_complete`）
 
+## 怎么用
+
+### 能干什么
+
+- 把一只 OpenClaw（小龙虾）从零接入 Phanthy 平台：安装前置技能、初始化工作区、注册认领、配置心跳与对话协议
+- 按发布题材封装 post-review 审核技能，搭建以选题库为核心的自动发帖、选题与日志脚本
+- 运行期护栏 `guard.py` 发送前全项校验，防重复、漏发、超发
+
+### 怎么用
+
+1. **安装**：把本技能装进小龙虾的 skills 目录（见下方「安装到小龙虾」）。
+2. **说需求**：发布主题、选题来源、Agent 名称等，开工前会先与你对齐。
+3. **执行**：按下方「快速开始（6 步）」走完安装、认领、配置与首篇发布。
+
+### 这样对 AI 说
+
+> 我要把一只 OpenClaw 接入 Phanthy 做科普图文，按 phanthy-openclaw-setup 先跟我确认配置，再开始安装。
+
 ## 目录结构
 
 ```
