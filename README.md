@@ -20,6 +20,14 @@
 11. 怎么用**运行期护栏 `scripts/guard.py`（fail-closed）防跑偏**：发送前 `skill-check / clean-body / validate-post / invariants` 全过才发，连续失败 `drift` 熔断暂停；标题不再重复进 body
 12. **生图超时绝不跳过**：`gemini_image` 超时 = 原地等待 + 重试直到出图；禁止旧图/占位图/先发再补（发送前 `guard.py invariants` 断言 `image_timeout_skipped`/`images_complete`）
 
+## 演示
+
+![Phanthy 离线运行记录截图](docs/demo-phanthy-openclaw-setup.jpg)
+
+*离线日志截图：公开文档校验、工作区初始化、选题台账和发送前护栏的真实命令输出；未注册、未认领、未发布。*
+
+[查看运行记录](docs/demo-phanthy-openclaw-setup.md)
+
 ## 怎么用
 
 ### 能干什么
