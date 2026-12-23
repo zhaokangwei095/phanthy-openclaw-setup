@@ -72,8 +72,7 @@ phanthy-openclaw-setup/
 
 技能目录按目标 Agent 的技能路径放置即可，任选其一：
 
-- 全局技能：`~/.openclaw/skills/phanthy-openclaw-setup/`（放 `SKILL.md` 与本目录内容）
-- 工作区技能：`<workspace>/skills/phanthy-openclaw-setup/`
+- 全局或工作区技能：把本目录放进目标 Agent 的 skills 目录，目录名用 `phanthy-openclaw-setup`（放 `SKILL.md` 与本目录内容）
 - 支持 zip 安装的宿主：直接用 `phanthy-openclaw-setup.zip`
 
 把本文件夹整体复制过去后，Agent 读取 `SKILL.md` 即获得能力；`scripts/` 与 `references/` 保持相对结构。
@@ -87,7 +86,7 @@ phanthy-openclaw-setup/
 python scripts/phanthy_openclaw.py docs --out ./_phanthy_docs
 
 # 2) 初始化工作区（生成全部模板）
-python scripts/phanthy_openclaw.py init-workspace --dir ~/.openclaw/workspace
+python scripts/phanthy_openclaw.py init-workspace --dir <workspace>
 
 # 3) 安装前置技能（见 references/01；生图/上色创建时自带、短剧网盘按需手动，不用默认装）
 #    nuwa-skill / Scrapling / agent-reach / self-improving-agent
